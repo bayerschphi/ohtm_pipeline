@@ -3,9 +3,9 @@ def lemmatization(sentence, nlp_model, goldlist, pos_filter: bool = True,
 
     doc = nlp_model(" ".join(sentence))
     if pos_filter:
-        sentence_lemmatized = [token.lemma_ for token in doc if token.pos_ in allowed_postags or token.lemma_ in goldlist]
+        sentence_lemmatized = [token.lemma_.lower() for token in doc if token.pos_ in allowed_postags or token.lemma_ in goldlist]
     if not pos_filter:
-        sentence_lemmatized = [token.lemma_ for token in doc]
+        sentence_lemmatized = [token.lemma_.lower() for token in doc]
 
     sentence_lemmatized_out = [word for word in sentence_lemmatized]
 
@@ -16,9 +16,9 @@ def lemmatization_test(sentence, nlp_model, goldlist, goldliste_test, allowed_po
 
     doc = nlp_model(" ".join(sentence))
 
-    sentence_lemmatized = [(token.lemma_, token.pos_) for token in doc]
+    sentence_lemmatized = [(token.lemma_.lower(), token.pos_) for token in doc]
 
-    sentence_lemmatized_filtered = [token.lemma_ for token in doc if token.pos_ in allowed_postags or token.lemma_ in goldlist]
+    sentence_lemmatized_filtered = [token.lemma_.lower() for token in doc if token.pos_ in allowed_postags or token.lemma_ in goldlist]
 
     sentence_lemmatized_out = [word for word in sentence_lemmatized_filtered]
     for word in sentence_lemmatized:

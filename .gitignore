@@ -1,2 +1,3 @@
-Oral-History-Topic-Modelling-Pipeline/ohtm_pipeline/main.py
+ohtm_pipeline/main.py
 __pycache__
+*.egg-info/

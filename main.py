@@ -14,56 +14,53 @@ First set the required paths.
 
 import os
 from ohtm_pipeline.pipeline_function.pipeline import ohtm_pipeline_function
+import spacy, sys
+
+
 
 ''' Path Settings: '''
 # Path to your mallet folder.
-os.environ['MALLET_HOME'] = r'C:\\mallet-2.0.8'
-mallet_path: str = r'C:\mallet-2.0.8\bin\mallet'
+os.environ['MALLET_HOME'] = r'C:\mallet-2.0.8'
+mallet_path = r'C:\mallet-2.0.8\bin\mallet'
+
 
 # Path to your output_folder.
-output_folder: str = (r"C:\Users\phili\sciebo - Bayerschmidt,"
-                       r" Philipp (bayerschmidt@fernuni-hagen.de)@fernuni-hagen.sciebo.de\Topic Modeling\ohtm_files")
+output_folder: str = (r"C:\Users\phili\Nextcloud\Topic_Modeling\ohtm_files")
 
 # Set the path for your stop_word list.
-stopword_file_name = r"german_stopwords_adoption.txt"
+stopword_file_name = r"stopwords_old.txt"
 # stopword_file_name = r"german_stopwords_custome.txt"
 
 # Set the path to your sources. This must be the folder, where your documents are stored in another folder.
-source_path: str = r"C:\Users\phili\sciebo - Bayerschmidt, Philipp (bayerschmidt@fernuni-hagen.de)@fernuni-hagen.sciebo.de\Interviews"
+source_path: str = r"C:\Users\phili\Nextcloud\Interviews"
 
 source =  [
-    "Archiv Zwangsarbeit\komplett",
-    "Archiv Deutsches Gedächtnis\ADG_komplett", 
-    "Hannah Arendt Institut Dresden\Bereinigt",
-    "Flucht Vertreibung Versöhnung\Bereinigt",
-    "Museum Friedland\Bereinigt",
-    "Werkstatt der Erinnerungen\gesamt",
-    "Colonia Dignidad\komplett_de"
+    "test"
     ]
 
 """ Topic Modeling Settings: """
 
-ohtm_file_load_name = False
-load_file_name = "OHD_final_100c_100T_A5_remade"
+ohtm_file_load_name = True
+load_file_name = "JDH_test_corpus_rest"
 
 create_ohtm_file = False
-save_ohtm_file = False
-ohtm_file_save_name = "inferring_test"
+save_ohtm_file = True
+ohtm_file_save_name = "JDH_test_corpus_rest_mit_lemm"
 
 # You need to set a save_name and set the option save_json to True to save the model
 save_model = False
 
-use_preprocessing = False
+use_preprocessing = True
 
 # If you don't want to chunk your documents, set use_chunking to True and chunk_setting to 0
-use_chunking = False
+use_chunking = True
 chunk_setting = 100
 
-use_topic_modeling = False
-topics = 45
+use_topic_modeling = True
+topics = 100
 
 
-save_topic_words = False
+save_topic_words = True
 print_topic_words = False
 number_of_words = 100
 
@@ -99,7 +96,7 @@ folder_as_archive = False
 
 # preprocessing
 # Select just ONE of those two:
-stopword_removal_by_stop_list = True
+stopword_removal_by_stop_list = False
 stopword_removal_by_spacy = False
 
 use_lemmatization = True
@@ -115,14 +112,14 @@ exceptions = []
 
 #Processing
 
-topic_words_with_weight = True
+topic_words_with_weight = False
 
 
 
 
 ''' Inferring new documents with an trained topic model'''
 
-infer_new_documents = True
+infer_new_documents = False
 trained_ohtm_file = "OHD_final_100c_100T_A5_remade"  # load the trained json and the model to train that json
 save_separate_ohtm_file = True  # save the inferred documents as a new json
 separate_ohtm_file_name = "inferred"

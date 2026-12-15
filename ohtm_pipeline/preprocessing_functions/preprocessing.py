@@ -91,6 +91,21 @@ def preprocessing(ohtm_file, stoplist_name: str = "",
                 text = str(text)
                 pre_line = preprocess_outstr(text)
                 data_out = pre_line.split(" ")  # Tokenization
+                # Order as before 24.01.2025: lemmatization first, then lowercasing, then stopword removal.
+                if lemma:
+                    goldlist = [""]  # Placeholder for a goldlist, to exclude words from filtering.
+                    data_out_lem = lemmatization(data_out,
+                                                 spacy_model_load,
+                                                 goldlist,
+                                                 pos_filter=pos_filter_setting,
+                                                 allowed_postags=allowed_postags_settings)
+                    data_out = data_out_lem
+                    ohtm_file["settings"]["preprocessing"].update({"lemma": "True"})
+                    ohtm_file["settings"]["preprocessing"]["pos_filter"] = pos_filter_setting
+                    ohtm_file["settings"]["preprocessing"]["allowed_postags"] = allowed_postags_settings
+                else:
+                    ohtm_file["settings"]["preprocessing"]["pos_filter"] = False
+                    ohtm_file["settings"]["preprocessing"]["allowed_postags"] = []
                 data_out = [word.lower() for word in data_out]
                 if by_list:
                     ohtm_file["settings"]["preprocessing"].update({"stopwords_removed": "True"})
@@ -107,24 +122,6 @@ def preprocessing(ohtm_file, stoplist_name: str = "",
                     ohtm_file["settings"]["preprocessing"].update({"stopwords_removed": "True"})
                     ohtm_file["settings"]["preprocessing"]["stopword_threshold"] = threshold
                     data_out = remove_stopwords_by_threshold(data_out, threshold)
-                if lemma:
-                    goldlist = [""]  # Placeholder for a goldlist, to exclude words from filtering.
-                    data_out_lem = lemmatization(data_out,
-                                                 spacy_model_load,
-                                                 goldlist,
-                                                 pos_filter=pos_filter_setting,
-                                                 allowed_postags=allowed_postags_settings)
-                    data_out = data_out_lem
-                    ohtm_file["settings"]["preprocessing"].update({"lemma": "True"})
-                    ohtm_file["settings"]["preprocessing"]["pos_filter"] = pos_filter_setting
-                    ohtm_file["settings"]["preprocessing"]["allowed_postags"] = allowed_postags_settings
-                if by_list: # Debuggin, because lemmatization changes some words and stopword removal needs to be redone
-                    ohtm_file["settings"]["preprocessing"].update({"stopwords_removed": "True"})
-                    ohtm_file["stopwords"] = stoplist
-                    data_out = remove_stopwords_by_list(data_out, stoplist)
-                else:
-                    ohtm_file["settings"]["preprocessing"]["pos_filter"] = False
-                    ohtm_file["settings"]["preprocessing"]["allowed_postags"] = []
                 ohtm_file["corpus"][archive][interview]["sent"][sent_nr]["cleaned"] = data_out
                 sent_length.append(len(data_out))
             processed_interviews += 1
@@ -154,5 +151,3 @@ def preprocessing(ohtm_file, stoplist_name: str = "",
     ohtm_file = json.dumps(ohtm_file, ensure_ascii=False)
 
     return ohtm_file
-
-

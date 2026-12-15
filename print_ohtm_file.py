@@ -9,17 +9,12 @@ import matplotlib.pyplot as plt
 import plotly.express as px
 import pandas as pd
 
-input_folder: str = (r"C:\Users\phili\sciebo - Bayerschmidt,"
-                       r" Philipp (bayerschmidt@fernuni-hagen.de)@fernuni-hagen.sciebo.de\Topic Modeling\ohtm_files")
-load_file_name = "OHD_final_adg_sorted"
+input_folder: str = (r"C:\Users\phili\Nextcloud\Topic_Modeling\ohtm_files")
+load_file_name = "OHD_final_100c_100T_A5_final"
 
 ohtm_file = load_json_function(load_file_name, input_folder)
 
 final = []
 
-for sent in ohtm_file["corpus"]["ZWA"]["ZWA465"]["sent"]:
-    if ohtm_file["corpus"]["ZWA"]["ZWA465"]["sent"][sent]["chunk"] == 43:
-        final.append(ohtm_file["corpus"]["ZWA"]["ZWA465"]["sent"][sent]["cleaned"])
-print(final)
-
-
+for i in ohtm_file:
+    print(i) 

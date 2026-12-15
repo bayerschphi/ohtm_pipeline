@@ -489,7 +489,7 @@ The pipeline can be used as a library by importing the provided functions direct
 - `ohtm_pipeline.topic_evaluation.bar_graph.bar_graph_corpus(ohtm_file, show_fig=True, return_fig=False)`
     - Create a bar chart showing topic weight distribution over the corpus. `ohtm_file` is the nested dictionary produced by the pipeline. `return_fig=True` returns the figure object (matplotlib/plotly depending on implementation).
 
-`ohtm_pipeline.topic_evaluation.heatmaps.heatmap_corpus(ohtm_file, option_selected='all', show_fig=True, return_fig=False, color_max=None)`
+- `ohtm_pipeline.topic_evaluation.heatmaps.heatmap_corpus(ohtm_file, option_selected='all', show_fig=True, return_fig=False, color_max=None)`
     - Create a corpus-level heatmap of topic weights. `option_selected` controls filtering (e.g., specific archives/topics).
 
 - `ohtm_pipeline.topic_evaluation.heatmaps.heatmap_interview(ohtm_file, interview_id='', show_fig=True, return_fig=False)`

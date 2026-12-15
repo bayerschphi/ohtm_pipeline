@@ -70,11 +70,10 @@ def heatmap_corpus(ohtm_file, option_selected: str = "all",
             
 
         # fig = px.imshow(df, color_continuous_scale='dense', aspect='auto', labels=dict(x="Group", y="Sample", color="Sum"))
-        fig = px.imshow(df, color_continuous_scale='dense', aspect='auto')
         if color_max is None:
             fig = px.imshow(df, color_continuous_scale='dense', aspect='auto')
         else:
-            # Values above color_max are shown in the darkest color, the values themselves are not changed.+            
+            # Values above color_max are shown in the darkest color, the values themselves are not changed.           
             fig = px.imshow(df, color_continuous_scale='dense', aspect='auto', zmin=0, zmax=color_max)
         fig.update_traces(hovertemplate="Interview: %{y}" "<br>Topic: %{x}" "<br>Weight: %{z}<extra></extra>")
         fig.update_layout(clickmode='event+select')

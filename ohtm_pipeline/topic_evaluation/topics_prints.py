@@ -1,7 +1,7 @@
 """
 
-The weights are compared as numbers. Very small weights are written in exponential notation
-(e.g. 9.575094194142109e-05); chunks with such weights are skipped, because they are too low to matter.
+The weights are compared as numbers, so weights in exponential notation (e.g. 9.575094194142109e-05)
+are handled correctly.
 
 
 Links are only available for interviews from oral-history.digital

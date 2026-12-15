@@ -1,4 +1,4 @@
-# OHTM Pipeline - Version 0.8
+# OHTM Pipeline - Version 1.0
 (Oral History Topic Modeling Pipeline)
 
 # Overview
@@ -94,6 +94,8 @@ ohtm_file["settings"]
         - ["archive_1"]
         - ["archive_2"]
             - Number of documents in this archive
+    - ["ohtm_file_version"] -> version of the ohtm_file structure
+    - ["created"] -> date and time the ohtm_file was created from the source files
     - ["preprocessing"]
         - ["preprocessed"] -> True or False, if this setting was used
         - ["stopwords_removed"] -> True or False, if this setting was used
@@ -116,9 +118,9 @@ ohtm_file["settings"]
         - ["spacy_model"] -> name of the spaCy model, or "None" if no model was used
         - ["spacy_model_version"] -> version of the spaCy model, or "None" if no model was used
     - ["topic_modeling"]
-        - ["trained"] -> True of False, if the corpus is trained or not
-        - ["inferred"] -> True of False, if the corpus is inferred or not
-        - ["model"] -> Name of the model, that was used for inference
+        - ["trained"] -> True or False, if the corpus is trained or not
+        - ["inferred"] -> True or False, if documents were inferred with this model
+        - ["model"] -> "mallet"
         - ["topics"] -> number of topics of this topic model
         - ["alpha"] -> alpha value of the topic model
         - ["optimize_interval_mallet"] -> setting for the topic model
@@ -129,27 +131,29 @@ ohtm_file["settings"]
         - ["min_weight"]
         - ["max_weight"]
         - ["mallet_path"] -> path to the Mallet installation that was used
-        - ["python_version"] -> Python version used for topic modelin
+        - ["python_version"] -> Python version used for topic modeling
+        - ["trained_at"] -> date and time the topic model was calculated
     - ["interviews_trained"] -> list of all archives and interviews, that were used for the model
         - ["archive_1"]
         - ["archive_2"]
             - Number of documents in this archive
-    - ["interviews_inferred"]
-        - ["archive_1"]  -> list of all archives and interviews, that were inferred by the model
+    - ["interviews_inferred"] -> list of all archives and interviews, that were inferred by the model
+        - ["archive_1"]
         - ["archive_2"]
             - Number of documents in this archive
-                - ["topic_inferred"] -> only in a separate inferred ohtm_file (save_separate_ohtm_file = True)
+    - ["topic_inferred"] -> only in a separate inferred ohtm_file (save_separate_ohtm_file = True)
         - ["infer_model"] -> name of the trained ohtm_file/model that was used for inference
         - ["model"] -> "mallet"
         - ["topics"] -> number of topics of the trained model
         - ["iterations_mallet"] -> iterations used for inference
+        - ["random_seed_mallet"] -> random seed used for inference
         - ["average_weight"]
         - ["min_weight"]
         - ["max_weight"]
         - ["mallet_path"] -> path to the Mallet installation that was used
         - ["python_version"] -> Python version used for inference
-        - ["random_seed_mallet"] -> random seed used for inference
-        - ["inferred"] -> only in a combined ohtm_file (save_separate_ohtm_file = False);
+        - ["inferred_at"] -> date and time the documents were inferred
+    - ["inferred"] -> only in a combined ohtm_file (save_separate_ohtm_file = False);
                       same entries as ["topic_inferred"]
 ```
 You can access the different levels and entry by adding ohtm_file["entry1"]["entry2"]. You need all keys as a string.

@@ -15,6 +15,7 @@ import json
 import os
 import platform
 from ohtm_pipeline.basic_functions.convert_ohtm_file import convert_ohtm_file
+from datetime import datetime
 
 
 
@@ -157,6 +158,7 @@ def topic_training_mallet(ohtm_file, topics, mallet_path,
     ohtm_file["settings"]["topic_modeling"].update({"max_weight": max_weight_mallet})
     ohtm_file["settings"]["topic_modeling"].update({"mallet_path": mallet_path})
     ohtm_file["settings"]["topic_modeling"].update({"python_version": platform.python_version()})
+    ohtm_file["settings"]["topic_modeling"].update({"trained_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S")})
 
     print("Topic modeling and ohtm_file enrichment finished")
 

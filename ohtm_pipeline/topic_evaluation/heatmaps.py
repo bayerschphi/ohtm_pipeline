@@ -135,11 +135,6 @@ def heatmap_interview(ohtm_file, interview_id: str = "", show_fig: bool = True, 
         df = pd.DataFrame.from_dict(dff)
         df.index = pd.to_numeric(df.index)
 
-        # Berechnung der z-Standardisierung
-        mean = df.mean()
-        std_dev = df.std()
-        z_scores = ((df - mean)/std_dev)
-
         titel = "Heatmap Interview: " + interview_id
         fig = px.imshow(df, color_continuous_scale='dense')
         fig.update_traces(hovertemplate="Chunk: %{x}" "<br>Topic: %{y}" "<br>Weight: %{z}<extra></extra>")

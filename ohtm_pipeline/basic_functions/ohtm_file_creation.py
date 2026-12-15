@@ -16,6 +16,7 @@ import os
 import re
 import json
 import csv
+from datetime import datetime
 
 
 def ohtm_file_creation_function(source: list = "", source_path: str = "",
@@ -39,7 +40,8 @@ def ohtm_file_creation_function(source: list = "", source_path: str = "",
     ohtm_file["settings"]["anonymized"] = {}
     ohtm_file["settings"]["anonymized"]["anonymized"] = "False"
     ohtm_file["settings"]["anonymized"]["exceptions"] = ()
-    ohtm_file["settings"]["ohtm_file_version"] = 0.8
+    ohtm_file["settings"]["ohtm_file_version"] = 1.0
+    ohtm_file["settings"]["created"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     # The documents are loaded from the source_path by creating the path to the folder in the source path.
     # The Iteration loads every single dokument and transforms it into the dictionary.

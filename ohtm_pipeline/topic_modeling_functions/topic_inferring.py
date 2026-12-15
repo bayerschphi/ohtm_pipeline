@@ -9,6 +9,7 @@ from ohtm_pipeline.basic_functions.convert_ohtm_file import convert_ohtm_file
 from ohtm_pipeline import mallet_wrapper
 import sys
 import ohtm_pipeline.mallet_wrapper as mw
+from datetime import datetime
 
 # Alias setzen
 sys.modules['mallet_wrapper'] = mw
@@ -128,6 +129,7 @@ def topic_inferring(ohtm_file,
     ohtm_file["settings"]["topic_inferred"].update({"random_seed_mallet": random_seed_mallet})
     ohtm_file["settings"]["topic_inferred"].update({"mallet_path": mallet_path})
     ohtm_file["settings"]["topic_inferred"].update({"python_version": platform.python_version()})
+    ohtm_file["settings"]["topic_inferred"].update({"inferred_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S")})
 
     ohtm_file = json.dumps(ohtm_file, ensure_ascii=False)
     return ohtm_file

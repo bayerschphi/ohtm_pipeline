@@ -5,7 +5,7 @@ authors:
   given-names: "Philipp"
   orcid: "https://orcid.org/0009-0002-2743-2455"
 title: "ohtm_pipeline"
-version: 0.8.0
+version: 1.0.0
 doi: 
-date-released: 2025-05-19
+date-released: 2026-12-15
 url: "https://github.com/bayerschphi/ohtm_pipeline"

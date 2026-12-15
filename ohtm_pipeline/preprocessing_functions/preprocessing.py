@@ -76,9 +76,8 @@ def preprocessing(ohtm_file, stoplist_name: str = "",
                                 stoplist = open(os.path.join(working_folder, stoplist_name), encoding='UTF-16-be',
                                                 mode='r').read().split()
                             except UnicodeDecodeError:
-                                text = open(os.path.join(working_folder, stoplist_name), 'r', encoding='ANSI').read()
-                                text = text.encode('UTF-8')
-                                text = text.decode('UTF-8', 'ignore')
+                                stoplist = open(os.path.join(working_folder, stoplist_name), encoding='cp1252',
+                                                mode='r').read().split()
 
         stoplist = [word.lower()for word in stoplist]
 

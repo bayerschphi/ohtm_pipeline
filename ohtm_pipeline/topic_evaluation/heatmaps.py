@@ -77,7 +77,6 @@ def heatmap_corpus(ohtm_file, option_selected: str = "all",
             fig = px.imshow(df, color_continuous_scale='dense', aspect='auto', zmin=0, zmax=color_max)
         fig.update_traces(hovertemplate="Interview: %{y}" "<br>Topic: %{x}" "<br>Weight: %{z}<extra></extra>")
         fig.update_layout(clickmode='event+select')
-        fig.update_layout(clickmode='event+select')
         fig.update(layout_coloraxis_showscale=False)
 
         fig.update_layout(margin=dict(l=20, r=20, t=20, b=20))

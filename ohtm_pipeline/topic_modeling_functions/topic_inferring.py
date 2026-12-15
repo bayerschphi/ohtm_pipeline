@@ -26,6 +26,8 @@ def topic_inferring(ohtm_file,
     os.chdir(os.path.join(working_folder, "Models", model_name))
     lda_model_mallet.prefix = model_name + "_"
     lda_model_mallet.random_seed = random_seed_mallet
+    if mallet_path:  # Uses the current mallet path instead of the one saved in the model
+        lda_model_mallet.mallet_path = mallet_path
 
     # The single sentences are added together to the preprocessed chunks:
     ohtm_file = convert_ohtm_file(ohtm_file)
@@ -88,7 +90,7 @@ def topic_inferring(ohtm_file,
     for i in range(len(doc_tops_mallet)):
         archive = chunk_data[i][0].split("%")[0]
         interview = chunk_data[i][0].split("%")[1].split(" ")[0]
-        interview_chunk = chunk_data[i][0].split("_")[1]
+        interview_chunk = chunk_data[i][0].split(" chunk_")[1]
         if archive not in ohtm_file["weight"]:
             ohtm_file["weight"][archive] = {}
         if interview not in ohtm_file["weight"][archive]:

@@ -52,6 +52,7 @@ def ohtm_pipeline_function(
         exceptions: list = (" ", " "), show_links:bool = False,
         topic_words_with_weight:bool = False
 ):
+    ohtm_file = None
 
     if not infer_new_documents:
 
@@ -69,8 +70,9 @@ def ohtm_pipeline_function(
                 save_json_function(ohtm_file=ohtm_file, working_folder=output_folder,
                                    save_name=save_name)
 
-        if ohtm_file == None:
+        if ohtm_file is None:
             print("You have to create or load a ohtm_file to use this pipeline")
+            return
 
         if use_preprocessing:
             print("Preprocessing started")

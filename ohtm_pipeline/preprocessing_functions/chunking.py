@@ -12,7 +12,6 @@ from ohtm_pipeline.basic_functions.convert_ohtm_file import convert_ohtm_file
 
 def chunking(ohtm_file, chunk_setting: int = 0):
     ohtm_file = convert_ohtm_file(ohtm_file)
-    print(chunk_setting)
     if chunk_setting != 0:
         for archive in ohtm_file["corpus"]:
             for interview in ohtm_file["corpus"][archive]:

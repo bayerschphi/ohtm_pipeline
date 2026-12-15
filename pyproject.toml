@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ohtm_pipeline"
 version = "1.0.0"
-description = "Kurzbeschreibung des Projekts"
+description = "Pipeline for topic modeling of oral history interviews with Mallet"
 readme = "README.md"
 authors = [
     {name="Philipp Bayerschmidt", email="philipp.bayerschmidt@fernuni-hagen.de"},

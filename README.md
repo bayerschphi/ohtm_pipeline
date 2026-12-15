@@ -186,6 +186,7 @@ lemmatization of the new documents differs.
 print(ohtm_file["settings"]["topic_inferred"])   # separate inferred ohtm_file
 print(ohtm_file["settings"]["inferred"])         # combined ohtm_file
 ```
+The model folder Models/<trained_ohtm_file> must have the same name as trained_ohtm_file, because the model files are saved with this name as prefix.
 
 ## 2. Features
 With this pipeline you can process this options and settings:
@@ -408,7 +409,7 @@ the working folder.
 - creates a heat map, that shows the weight of each topic for each interview inside the corpus.
  It will be opened inside your browser
 
- `heatmap_color_max = None/0.2` (float)
+`heatmap_color_max = None/0.2` (float)
 - caps the color scale of the corpus heatmap; values above are shown in the darkest color, the values themselves are
   not changed. `None` uses the highest value. Useful if a few high values make the heatmap hard to read.
 
@@ -465,7 +466,6 @@ standard for the ohd-files.
 
 
 Additional flags present in `main_template.py` but not documented earlier in this README (short descriptions):
-
 
 - `filter_heatmap_corpus`: control additional heatmap filtering options.
 - `archive_selected`: optional archive name to focus certain operations on.

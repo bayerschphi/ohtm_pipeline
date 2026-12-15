@@ -14,9 +14,6 @@ First set the required paths.
 
 import os
 from ohtm_pipeline.pipeline_function.pipeline import ohtm_pipeline_function
-import spacy, sys
-
-
 
 ''' Path Settings: '''
 # Path to your mallet folder.

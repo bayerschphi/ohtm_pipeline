@@ -19,7 +19,7 @@ from six import iteritems, string_types
 
 
 from ohtm_pipeline.mallet_wrapper import utils
-from ohtm_pipeline.mallet_wrapper import word2vec
+# from ohtm_pipeline.mallet_wrapper import word2vec  # needs gensim, only for word2vec coherence
 
 logger = logging.getLogger(__name__)
 

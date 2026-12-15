@@ -47,7 +47,7 @@ from ohtm_pipeline.mallet_wrapper.parsing.preprocessing import (
     remove_stopword_tokens, remove_short_tokens,
     lower_to_unicode, strip_multiple_whitespaces,
 )
-from gensim.utils import deaccent, simple_tokenize
+from ohtm_pipeline.mallet_wrapper.utils import deaccent, simple_tokenize
 
 from smart_open import open
 

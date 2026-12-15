@@ -106,19 +106,19 @@ def ohtm_pipeline_function(
 
         # The original model is loaded and all variables are set from the model.
         model_dic = load_json_function(load_file_name=trained_ohtm_file, working_folder=output_folder)
-        if model_dic["settings"]["preprocessing"]["preprocessed"] == "True":
+        if model_dic["settings"]["preprocessing"]["preprocessed"] in (True, "True"):
             print("Preprocessing new documents started")
-            if model_dic["settings"]["preprocessing"]["stopwords_by_list"] == "True":
+            if model_dic["settings"]["preprocessing"]["stopwords_by_list"] in (True, "True"):
                 by_list = True
-            if model_dic["settings"]["preprocessing"]["lemmatization"] == "True":
+            if model_dic["settings"]["preprocessing"]["lemmatization"] in (True, "True"):
                 lemma = True
-            if model_dic["settings"]["preprocessing"]["stop_words_by_particle"] == "True":
+            if model_dic["settings"]["preprocessing"]["stop_words_by_particle"] in (True, "True"):
                 by_particle = True
-            if model_dic["settings"]["preprocessing"]["pos_filter_setting"] == "True":
+            if model_dic["settings"]["preprocessing"]["pos_filter_setting"] in (True, "True"):
                 pos_filter_setting = True
-            if model_dic["settings"]["preprocessing"]["stop_words_by_threshold"] == "Ture":
+            if model_dic["settings"]["preprocessing"]["stop_words_by_threshold"] in (True, "True"):
                 by_threshold = True
-            if model_dic["settings"]["preprocessing"]["stop_words_by_spacy"] == "True":
+            if model_dic["settings"]["preprocessing"]["stop_words_by_spacy"] in (True, "True"):
                 stopword_removal_by_spacy = True
             stop_words = model_dic["stopwords"]
 

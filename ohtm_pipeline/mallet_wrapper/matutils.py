@@ -1425,4 +1425,5 @@ class MmWriter(object):
 try:
     from gensim.corpora._mmreader import MmReader  # noqa: F401
 except ImportError:
-    raise utils.NO_CYTHON
+    class MmReader:  # placeholder, MmCorpus is not used by the OHTM pipeline
+        pass

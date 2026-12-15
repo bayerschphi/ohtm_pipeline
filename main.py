@@ -15,6 +15,7 @@ First set the required paths.
 import os
 from ohtm_pipeline.pipeline_function.pipeline import ohtm_pipeline_function
 import spacy, sys
+from dotenv import load_dotenv
 
 
 
@@ -119,7 +120,7 @@ topic_words_with_weight = False
 
 ''' Inferring new documents with an trained topic model'''
 
-infer_new_documents = False
+infer_new_documents = True
 trained_ohtm_file = "OHD_final_100c_100T_A5_remade"  # load the trained json and the model to train that json
 save_separate_ohtm_file = True  # save the inferred documents as a new json
 separate_ohtm_file_name = "inferred"

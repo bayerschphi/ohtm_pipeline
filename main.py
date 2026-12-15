@@ -15,7 +15,6 @@ First set the required paths.
 import os
 from ohtm_pipeline.pipeline_function.pipeline import ohtm_pipeline_function
 import spacy, sys
-from dotenv import load_dotenv
 
 
 
@@ -42,35 +41,35 @@ source =  [
 """ Topic Modeling Settings: """
 
 ohtm_file_load_name = True
-load_file_name = "JDH_test_corpus_rest"
+load_file_name = "OHD_final_100c_100T_A5_final"
 
 create_ohtm_file = False
-save_ohtm_file = True
+save_ohtm_file = False
 ohtm_file_save_name = "JDH_test_corpus_rest_mit_lemm"
 
 # You need to set a save_name and set the option save_json to True to save the model
 save_model = False
 
-use_preprocessing = True
+use_preprocessing = False
 
 # If you don't want to chunk your documents, set use_chunking to True and chunk_setting to 0
-use_chunking = True
+use_chunking = False
 chunk_setting = 100
 
-use_topic_modeling = True
+use_topic_modeling = False
 topics = 100
 
 
-save_topic_words = True
+save_topic_words = False
 print_topic_words = False
 number_of_words = 100
 
 print_ohtm_file = False
-print_ohtm_file_settings = True
+print_ohtm_file_settings = False
 show_bar_graph_corpus = False
 show_heatmap_corpus = False
 
-z_score_filter = False
+heatmap_color_max = None  # e.g. 0.2: values above are shown in the darkest color; None: scale up to the highest value
 filter_heatmap_corpus = False
 archive_selected = "MFL"
 
@@ -78,9 +77,9 @@ interview_id = "MFL20006"
 chunk_number = 23
 show_heatmap_interview = False
 print_interview_chunk = False
-search_for_topics_in_chunks = False
-topic_search = 93   
-chunk_weight = 0.01
+search_for_topics_in_chunks = True
+topic_search = 85   
+chunk_weight = 0.2
 search_for_topics_in_interview = False
 
 ''' advanced options: '''
@@ -120,7 +119,7 @@ topic_words_with_weight = False
 
 ''' Inferring new documents with an trained topic model'''
 
-infer_new_documents = True
+infer_new_documents = False
 trained_ohtm_file = "OHD_final_100c_100T_A5_remade"  # load the trained json and the model to train that json
 save_separate_ohtm_file = True  # save the inferred documents as a new json
 separate_ohtm_file_name = "inferred"
@@ -159,7 +158,7 @@ if __name__ == "__main__":
         show_heatmap_corpus=show_heatmap_corpus,
         filter_heatmap_corpus=filter_heatmap_corpus,
         archive_selected=archive_selected,
-        z_score_filter=z_score_filter,
+        heatmap_color_max=heatmap_color_max,
         show_heatmap_interview=show_heatmap_interview,
         print_interview_chunk=print_interview_chunk,
         search_for_topics_in_chunks=search_for_topics_in_chunks,

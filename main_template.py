@@ -63,7 +63,7 @@ print_ohtm_file_settings = False
 show_bar_graph_corpus = False
 show_heatmap_corpus = False
 
-z_score_filter = False
+heatmap_color_max = None  # e.g. 0.2: values above are shown in the darkest color; None: scale up to the highest value
 filter_heatmap_corpus = False
 archive_selected = "..."
 
@@ -149,7 +149,7 @@ if __name__ == "__main__":
         show_heatmap_corpus=show_heatmap_corpus,
         filter_heatmap_corpus=filter_heatmap_corpus,
         archive_selected=archive_selected,
-        z_score_filter=z_score_filter,
+        heatmap_color_max=heatmap_color_max,
         show_heatmap_interview=show_heatmap_interview,
         print_interview_chunk=print_interview_chunk,
         search_for_topics_in_chunks=search_for_topics_in_chunks,

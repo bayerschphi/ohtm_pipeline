@@ -40,7 +40,7 @@ def ohtm_pipeline_function(
         use_topic_modeling: bool = False, use_correlation: bool = False, save_top_words: bool = False,
         print_topic_words: bool = False,
         print_ohtm_file: bool = False, show_bar_graph_corpus: bool = False, show_heatmap_corpus: bool = False,
-        filter_heatmap_corpus: bool = False, archive_selected: str = "all", z_score_filter:bool = False,
+        filter_heatmap_corpus: bool = False, archive_selected: str = "all", heatmap_color_max: float = None,
         show_heatmap_interview: bool = False,
         print_interview_chunk: bool = False, search_for_topics_in_chunks: bool = False,
         search_for_topics_in_interview: bool = False, by_particle: bool = False,
@@ -162,8 +162,9 @@ def ohtm_pipeline_function(
             ohtm_file = infer_dic
         else:
             ohtm_file = combine_infer(ohtm_file=model_dic, infer_dic=infer_dic)
-            save_json_function(ohtm_file=ohtm_file, working_folder=output_folder, save_name=trained_ohtm_file)
-            print("Combined json was saved")
+            save_json_function(ohtm_file=ohtm_file, working_folder=output_folder,
+                               save_name=trained_ohtm_file + "_combined")
+            print("Combined ohtm_file was saved, the trained ohtm_file was not changed")
 
     if use_correlation:
         try:
@@ -204,9 +205,9 @@ def ohtm_pipeline_function(
 
     if show_heatmap_corpus:
         if filter_heatmap_corpus:
-            heatmap_corpus(ohtm_file, option_selected=archive_selected.lower(), show_fig=True, return_fig=False, z_score=z_score_filter)
+            heatmap_corpus(ohtm_file, option_selected=archive_selected.lower(), show_fig=True, return_fig=False, color_max=heatmap_color_max)
         else:
-            heatmap_corpus(ohtm_file, option_selected="all", show_fig=True, return_fig=False, z_score=z_score_filter)
+            heatmap_corpus(ohtm_file, option_selected="all", show_fig=True, return_fig=False, color_max=heatmap_color_max)
 
 
     if show_heatmap_interview:

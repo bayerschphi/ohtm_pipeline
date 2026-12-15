@@ -1,7 +1,7 @@
 """
 
-The function search for the letter e in the chunk values, because very small weight are
-written as: 9.575094194142109e-05. So we filter this numbers out, because they are so low and don't meter.
+The weights are compared as numbers. Very small weights are written in exponential notation
+(e.g. 9.575094194142109e-05); chunks with such weights are skipped, because they are too low to matter.
 
 
 Links are only available for interviews from oral-history.digital
@@ -91,54 +91,51 @@ def print_chunk_with_weight_search(ohtm_file, topic_search: int = 0, chunk_weigh
                 for chunks in ohtm_file["weight"][archive][interview]:
                     chunk_start_marker = 0
                     speaker = "None"
-                    if str(ohtm_file["weight"][archive][interview][chunks][str(topic_search)]) >= str(chunk_weight):
-                        if "e" in str(ohtm_file["weight"][archive][interview][chunks][str(topic_search)]):
-                            next
-                        else:
-                            sent_current = []
-                            for number in ohtm_file["corpus"][archive][interview]["sent"]:
-                                int_sent = copy.deepcopy(ohtm_file["corpus"][archive][interview]["sent"][number]["chunk"])
-                                if int(int_sent) == int(chunks):
-                                    chunk_start_marker += 1
-                                    if chunk_start_marker == 1:  # to mark the beginning of the chunk for the first timecode
-                                        if ohtm_file["corpus"][archive][interview]["sent"][number]["time"] != {}:
-                                            timcodes_available = True
-                                            chunk_start_time = \
-                                            ohtm_file["corpus"][archive][interview]["sent"][number]["time"]
-                                            link_tape = \
-                                            ohtm_file["corpus"][archive][interview]["sent"][number]["tape"]
-                                        else:
-                                            timcodes_available = False
-                                            link_tape = "1"
-                                            chunk_start_time = "False"
-                                    if ohtm_file["corpus"][archive][interview]["sent"][number]["speaker"] == {}:
-                                        sent_current.append(str(ohtm_file["corpus"][archive][interview]["sent"][number]["raw"]))
-                                        chunk_end_time = \
+                    if float(ohtm_file["weight"][archive][interview][chunks][str(topic_search)]) >= float(chunk_weight):
+                        sent_current = []
+                        for number in ohtm_file["corpus"][archive][interview]["sent"]:
+                            int_sent = copy.deepcopy(ohtm_file["corpus"][archive][interview]["sent"][number]["chunk"])
+                            if int(int_sent) == int(chunks):
+                                chunk_start_marker += 1
+                                if chunk_start_marker == 1:  # to mark the beginning of the chunk for the first timecode
+                                    if ohtm_file["corpus"][archive][interview]["sent"][number]["time"] != {}:
+                                        timcodes_available = True
+                                        chunk_start_time = \
                                         ohtm_file["corpus"][archive][interview]["sent"][number]["time"]
+                                        link_tape = \
+                                        ohtm_file["corpus"][archive][interview]["sent"][number]["tape"]
                                     else:
-                                        if speaker == ohtm_file["corpus"][archive][interview]["sent"][number]["speaker"]:
-                                            sent_current.append(str(
-                                                ohtm_file["corpus"][archive][interview]["sent"][number]["raw"]))
-                                            chunk_end_time = \
-                                                ohtm_file["corpus"][archive][interview]["sent"][number]["time"]
-                                        else:
-                                            sent_current.append(str("*" +
-                                                ohtm_file["corpus"][archive][interview]["sent"][number]["speaker"]) + ":* ")
-                                            sent_current.append(str(
-                                                ohtm_file["corpus"][archive][interview]["sent"][number]["raw"]))
-                                            speaker = ohtm_file["corpus"][archive][interview]["sent"][number]["speaker"]
-                                            chunk_end_time = \
-                                                ohtm_file["corpus"][archive][interview]["sent"][number]["time"]
-                            sent_current = " ".join(sent_current)
-                            sent_current_2 = (str(ohtm_file["weight"][archive][interview][chunks][str(topic_search)]),
-                                              interview, chunks, sent_current, chunk_start_time, chunk_end_time,
-                                              timcodes_available, link_tape, archive, anonymized_status
-                                              )
-                            sent_final.append(sent_current_2)
+                                        timcodes_available = False
+                                        link_tape = "1"
+                                        chunk_start_time = "False"
+                                if ohtm_file["corpus"][archive][interview]["sent"][number]["speaker"] == {}:
+                                    sent_current.append(str(ohtm_file["corpus"][archive][interview]["sent"][number]["raw"]))
+                                    chunk_end_time = \
+                                    ohtm_file["corpus"][archive][interview]["sent"][number]["time"]
+                                else:
+                                    if speaker == ohtm_file["corpus"][archive][interview]["sent"][number]["speaker"]:
+                                        sent_current.append(str(
+                                            ohtm_file["corpus"][archive][interview]["sent"][number]["raw"]))
+                                        chunk_end_time = \
+                                            ohtm_file["corpus"][archive][interview]["sent"][number]["time"]
+                                    else:
+                                        sent_current.append(str("*" +
+                                            ohtm_file["corpus"][archive][interview]["sent"][number]["speaker"]) + ":* ")
+                                        sent_current.append(str(
+                                            ohtm_file["corpus"][archive][interview]["sent"][number]["raw"]))
+                                        speaker = ohtm_file["corpus"][archive][interview]["sent"][number]["speaker"]
+                                        chunk_end_time = \
+                                            ohtm_file["corpus"][archive][interview]["sent"][number]["time"]
+                        sent_current = " ".join(sent_current)
+                        sent_current_2 = (str(ohtm_file["weight"][archive][interview][chunks][str(topic_search)]),
+                                            interview, chunks, sent_current, chunk_start_time, chunk_end_time,
+                                            timcodes_available, link_tape, archive, anonymized_status
+                                            )
+                        sent_final.append(sent_current_2)
         print("\n" + "The Topic Nr. " + str(topic_search) + " above " + str(chunk_weight)
               + " was found in this chunks:")
         print("weight | interview-id | chunk | raw-text")
-        sent_final.sort(reverse = True)
+        sent_final.sort(key=lambda x: (float(x[0]), x[1:]), reverse=True)  
         for interview in sent_final:
             if interview[-1]:
                 if interview[-4]:
@@ -160,6 +157,8 @@ def print_chunk_with_weight_search(ohtm_file, topic_search: int = 0, chunk_weigh
                     link = create_link(interview[-2].lower(), interview[1].lower(), interview[4], interview[7])
                     print(link)
         print("\n")
+        print(str(len(sent_final)) + " chunks with topic nr. " + str(topic_search) + " above " + str(chunk_weight)
+              + " were found in " + str(len(set(sent[1] for sent in sent_final))) + " interviews.")
         print("To view one chunk in a better presentation,"
               " print the chunk you want directly with 'print_interview_chunk'.")
     else:
@@ -181,53 +180,50 @@ def print_chunk_with_interview_weight_search(ohtm_file, interview_id: str = "", 
                 sent_final = []
                 for chunks in ohtm_file["weight"][archive][interview_id]:
                     speaker = "None"
-                    if str(ohtm_file["weight"][archive][interview_id][chunks][str(topic_search)]) >= str(chunk_weight):
-                        if "e" in str(ohtm_file["weight"][archive][interview_id][chunks][str(topic_search)]):
-                            next
-                        else:
-                            sent_current = []
-                            chunk_start_marker = 0
-                            for sent in ohtm_file["corpus"][archive][interview_id]["sent"]:
-                                int_sent = copy.deepcopy(
-                                    ohtm_file["corpus"][archive][interview_id]["sent"][sent]["chunk"])
-                                if int(int_sent) == int(chunks):
-                                    chunk_start_marker += 1
-                                    if chunk_start_marker == 1:  # to mark the beginning of the chunk for the first timecode
-                                        if ohtm_file["corpus"][archive][interview_id]["sent"][sent]["time"] != {}:
-                                            timcodes_available = True
-                                            chunk_start_time = \
-                                            ohtm_file["corpus"][archive][interview_id]["sent"][sent]["time"]
-                                            link_tape = \
-                                            ohtm_file["corpus"][archive][interview_id]["sent"][sent]["tape"]
-                                        else:
-                                            timcodes_available = False
-                                            link_tape = "1"
-                                            chunk_start_time = "False"
-                                    if ohtm_file["corpus"][archive][interview_id]["sent"][sent]["speaker"] == {}:
-                                        sent_current.append(str(ohtm_file["corpus"][archive][interview_id]["sent"][sent]["raw"]) + "")
-                                        chunk_end_time = \
+                    if float(ohtm_file["weight"][archive][interview_id][chunks][str(topic_search)]) >= float(chunk_weight):
+                        sent_current = []
+                        chunk_start_marker = 0
+                        for sent in ohtm_file["corpus"][archive][interview_id]["sent"]:
+                            int_sent = copy.deepcopy(
+                                ohtm_file["corpus"][archive][interview_id]["sent"][sent]["chunk"])
+                            if int(int_sent) == int(chunks):
+                                chunk_start_marker += 1
+                                if chunk_start_marker == 1:  # to mark the beginning of the chunk for the first timecode
+                                    if ohtm_file["corpus"][archive][interview_id]["sent"][sent]["time"] != {}:
+                                        timcodes_available = True
+                                        chunk_start_time = \
                                         ohtm_file["corpus"][archive][interview_id]["sent"][sent]["time"]
+                                        link_tape = \
+                                        ohtm_file["corpus"][archive][interview_id]["sent"][sent]["tape"]
                                     else:
-                                        if speaker == ohtm_file["corpus"][archive][interview_id]["sent"][sent]["speaker"]:
-                                            sent_current.append(str(
-                                                ohtm_file["corpus"][archive][interview_id]["sent"][sent]["raw"]) + "")
-                                            chunk_end_time = \
-                                                ohtm_file["corpus"][archive][interview_id]["sent"][sent]["time"]
-                                        else:
-                                            sent_current.append(str("*" +
-                                                ohtm_file["corpus"][archive][interview_id]["sent"][sent]["speaker"]) + ":* ")
-                                            sent_current.append(str(
-                                                ohtm_file["corpus"][archive][interview_id]["sent"][sent]["raw"]) + "")
-                                            speaker = ohtm_file["corpus"][archive][interview_id]["sent"][sent]["speaker"]
-                                            chunk_end_time = \
-                                                ohtm_file["corpus"][archive][interview_id]["sent"][sent]["time"]
-                            sent_current = " ".join(sent_current)
-                            sent_current_2 = (
-                                str(ohtm_file["weight"][archive][interview_id][chunks][str(topic_search)]),
-                                interview_id, chunks, sent_current, chunk_start_time, chunk_end_time,
-                                timcodes_available, link_tape, archive
-                            )
-                            sent_final.append(sent_current_2)
+                                        timcodes_available = False
+                                        link_tape = "1"
+                                        chunk_start_time = "False"
+                                if ohtm_file["corpus"][archive][interview_id]["sent"][sent]["speaker"] == {}:
+                                    sent_current.append(str(ohtm_file["corpus"][archive][interview_id]["sent"][sent]["raw"]) + "")
+                                    chunk_end_time = \
+                                    ohtm_file["corpus"][archive][interview_id]["sent"][sent]["time"]
+                                else:
+                                    if speaker == ohtm_file["corpus"][archive][interview_id]["sent"][sent]["speaker"]:
+                                        sent_current.append(str(
+                                            ohtm_file["corpus"][archive][interview_id]["sent"][sent]["raw"]) + "")
+                                        chunk_end_time = \
+                                            ohtm_file["corpus"][archive][interview_id]["sent"][sent]["time"]
+                                    else:
+                                        sent_current.append(str("*" +
+                                            ohtm_file["corpus"][archive][interview_id]["sent"][sent]["speaker"]) + ":* ")
+                                        sent_current.append(str(
+                                            ohtm_file["corpus"][archive][interview_id]["sent"][sent]["raw"]) + "")
+                                        speaker = ohtm_file["corpus"][archive][interview_id]["sent"][sent]["speaker"]
+                                        chunk_end_time = \
+                                            ohtm_file["corpus"][archive][interview_id]["sent"][sent]["time"]
+                        sent_current = " ".join(sent_current)
+                        sent_current_2 = (
+                            str(ohtm_file["weight"][archive][interview_id][chunks][str(topic_search)]),
+                            interview_id, chunks, sent_current, chunk_start_time, chunk_end_time,
+                            timcodes_available, link_tape, archive
+                        )
+                        sent_final.append(sent_current_2)
                 if not sent_final:
                     print("\n" + "No chunk with the topic nr. "+str(topic_search)+
                           " with a weight above " + str(chunk_weight) + " was found in " + str(interview_id)+".")
@@ -261,6 +257,8 @@ def print_chunk_with_interview_weight_search(ohtm_file, interview_id: str = "", 
                                 link = create_link(sent[-1].lower(), sent[1].lower(), sent[4], sent[7])
                                 print(link)
                     print("\n")
+                    print(str(len(sent_final)) + " chunks with topic nr. " + str(topic_search) + " above "
+                          + str(chunk_weight) + " were found in " + str(interview_id) + ".")
                     print(
                         "To view one chunk in a better presentation, print the chunk you want directly with 'print_interview_chunk'.")
     else:

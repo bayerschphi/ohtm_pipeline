@@ -10,7 +10,7 @@ readme = "README.md"
 authors = [
     {name="Philipp Bayerschmidt", email="philipp.bayerschmidt@fernuni-hagen.de"},
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.8,<3.13"
 
 [tool.setuptools.packages.find]
 where = ["."]

@@ -7,7 +7,7 @@ import ast
 
 
 def heatmap_corpus(ohtm_file, option_selected: str = "all",
-                   show_fig: bool = True, return_fig: bool = False, z_score: bool = True):
+                   show_fig: bool = True, return_fig: bool = False, color_max: float = None):
 
     ohtm_file = convert_ohtm_file(ohtm_file)
 
@@ -48,12 +48,6 @@ def heatmap_corpus(ohtm_file, option_selected: str = "all",
 
             df = pd.DataFrame.from_dict(heat_dic)
 
-        if z_score:
-            mean = df.mean()
-            std_dev = df.std()
-            z_scores = ((df - mean) / std_dev)
-            df = z_scores
-
         df = df.transpose()
         
         # # DataFrame mit 3 Rows und 6 Columns ("0"–"5")
@@ -77,6 +71,11 @@ def heatmap_corpus(ohtm_file, option_selected: str = "all",
 
         # fig = px.imshow(df, color_continuous_scale='dense', aspect='auto', labels=dict(x="Group", y="Sample", color="Sum"))
         fig = px.imshow(df, color_continuous_scale='dense', aspect='auto')
+        if color_max is None:
+            fig = px.imshow(df, color_continuous_scale='dense', aspect='auto')
+        else:
+            # Values above color_max are shown in the darkest color, the values themselves are not changed.+            
+            fig = px.imshow(df, color_continuous_scale='dense', aspect='auto', zmin=0, zmax=color_max)
         fig.update_traces(hovertemplate="Interview: %{y}" "<br>Topic: %{x}" "<br>Weight: %{z}<extra></extra>")
         fig.update_layout(clickmode='event+select')
         fig.update_layout(clickmode='event+select')

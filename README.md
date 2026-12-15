@@ -19,12 +19,7 @@ those files, you can see in 5.10.
 `Mallet` is neccesarry, if you want to perfom topic modeling.
 
 `Spacy` is required, if you want to use lemmatization or stopword removal with a spacy model.
-Other stopword removal otpions can be used without spacy. Results depend on the installed spaCy version and its language model (e.g. de_core_news_lg), since different versions lemmatize differently. To reproduce the results of an existing model, check which spaCy and model versions it was created with and install the same versions. The versions used are stored in each ohtm_file and can be printed with:
-
-```python
-print(ohtm_file["settings"]["preprocessing"]["spacy_version"])
-print(ohtm_file["settings"]["preprocessing"]["spacy_model_version"])
-```
+Other stopword removal otpions can be used without spacy.
 
 ## 1. ohtm_file
 The main part of this pipeline is the `ohtm_file`. This is a nested dictionary that contains all the necessary information
@@ -154,7 +149,7 @@ ohtm_file["settings"]
         - ["mallet_path"] -> path to the Mallet installation that was used
         - ["python_version"] -> Python version used for inference
         - ["random_seed_mallet"] -> random seed used for inference
-    - ["inferred"] -> only in a combined ohtm_file (save_separate_ohtm_file = False);
+        - ["inferred"] -> only in a combined ohtm_file (save_separate_ohtm_file = False);
                       same entries as ["topic_inferred"]
 ```
 You can access the different levels and entry by adding ohtm_file["entry1"]["entry2"]. You need all keys as a string.
@@ -409,6 +404,10 @@ the working folder.
 - creates a heat map, that shows the weight of each topic for each interview inside the corpus.
  It will be opened inside your browser
 
+ `heatmap_color_max = None/0.2` (float)
+- caps the color scale of the corpus heatmap; values above are shown in the darkest color, the values themselves are
+  not changed. `None` uses the highest value. Useful if a few high values make the heatmap hard to read.
+
 `search_for_topics_in_chunks = False/True`
 - `True`: You can search every chunk for a special weight of topic. The results will be printed inside the console.
 
@@ -463,7 +462,7 @@ standard for the ohd-files.
 
 Additional flags present in `main_template.py` but not documented earlier in this README (short descriptions):
 
-- `z_score_filter`: if `True`, apply z-score filtering when preparing heatmaps.
+
 - `filter_heatmap_corpus`: control additional heatmap filtering options.
 - `archive_selected`: optional archive name to focus certain operations on.
 - `search_for_topics_in_interview`: search for topics within a single interview (boolean).
@@ -486,7 +485,7 @@ The pipeline can be used as a library by importing the provided functions direct
 - `ohtm_pipeline.topic_evaluation.bar_graph.bar_graph_corpus(ohtm_file, show_fig=True, return_fig=False)`
     - Create a bar chart showing topic weight distribution over the corpus. `ohtm_file` is the nested dictionary produced by the pipeline. `return_fig=True` returns the figure object (matplotlib/plotly depending on implementation).
 
-- `ohtm_pipeline.topic_evaluation.heatmaps.heatmap_corpus(ohtm_file, option_selected='all', show_fig=True, return_fig=False)`
+`ohtm_pipeline.topic_evaluation.heatmaps.heatmap_corpus(ohtm_file, option_selected='all', show_fig=True, return_fig=False, color_max=None)`
     - Create a corpus-level heatmap of topic weights. `option_selected` controls filtering (e.g., specific archives/topics).
 
 - `ohtm_pipeline.topic_evaluation.heatmaps.heatmap_interview(ohtm_file, interview_id='', show_fig=True, return_fig=False)`

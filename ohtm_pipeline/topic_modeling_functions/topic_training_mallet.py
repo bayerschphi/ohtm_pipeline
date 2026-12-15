@@ -13,6 +13,7 @@ from ohtm_pipeline.mallet_wrapper.ldamallet import LdaMallet
 from ohtm_pipeline.mallet_wrapper.coherencemodel import CoherenceModel
 import json
 import os
+import platform
 from ohtm_pipeline.basic_functions.convert_ohtm_file import convert_ohtm_file
 
 
@@ -154,6 +155,8 @@ def topic_training_mallet(ohtm_file, topics, mallet_path,
     ohtm_file["settings"]["topic_modeling"].update({"average_weight": average_weight_mallet})
     ohtm_file["settings"]["topic_modeling"].update({"min_weight": min_weight_mallet})
     ohtm_file["settings"]["topic_modeling"].update({"max_weight": max_weight_mallet})
+    ohtm_file["settings"]["topic_modeling"].update({"mallet_path": mallet_path})
+    ohtm_file["settings"]["topic_modeling"].update({"python_version": platform.python_version()})
 
     print("Topic modeling and ohtm_file enrichment finished")
 

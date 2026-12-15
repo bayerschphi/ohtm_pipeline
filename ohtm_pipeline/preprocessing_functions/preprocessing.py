@@ -15,6 +15,7 @@ import copy
 import json
 import spacy
 import os
+import platform
 
 
 def preprocessing(ohtm_file, stoplist_name: str = "",
@@ -143,9 +144,17 @@ def preprocessing(ohtm_file, stoplist_name: str = "",
     ohtm_file["settings"]["preprocessing"]["stop_words_by_particle"] = by_particle
     ohtm_file["settings"]["preprocessing"]["stop_words_by_threshold"] = by_threshold
     ohtm_file["settings"]["preprocessing"]["stop_words_by_spacy"] = stopword_removal_by_spacy
-    ohtm_file["settings"]["preprocessing"]["stop_words_by_threshold"] = threshold
+    ohtm_file["settings"]["preprocessing"]["stopword_threshold"] = threshold
     ohtm_file["settings"]["preprocessing"]["lemmatization"] = lemma
     ohtm_file["settings"]["preprocessing"]["pos_filter_setting"] = pos_filter_setting
+    ohtm_file["settings"]["preprocessing"]["python_version"] = platform.python_version()
+    ohtm_file["settings"]["preprocessing"]["spacy_version"] = spacy.__version__
+    if lemma or stopword_removal_by_spacy:
+        ohtm_file["settings"]["preprocessing"]["spacy_model"] = spacy_model
+        ohtm_file["settings"]["preprocessing"]["spacy_model_version"] = spacy_model_load.meta["version"]
+    else:
+        ohtm_file["settings"]["preprocessing"]["spacy_model"] = "None"
+        ohtm_file["settings"]["preprocessing"]["spacy_model_version"] = "None"
     ohtm_file["settings"]["preprocessing"].update({"preprocessed": "True"})
 
     ohtm_file = json.dumps(ohtm_file, ensure_ascii=False)

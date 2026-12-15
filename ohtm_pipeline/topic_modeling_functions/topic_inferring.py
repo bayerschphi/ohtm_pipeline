@@ -4,6 +4,7 @@
 from ohtm_pipeline.mallet_wrapper.ldamallet import LdaMallet
 import json
 import os
+import platform
 from ohtm_pipeline.basic_functions.convert_ohtm_file import convert_ohtm_file
 from ohtm_pipeline import mallet_wrapper
 import sys
@@ -124,6 +125,9 @@ def topic_inferring(ohtm_file,
     ohtm_file["settings"]["topic_inferred"].update({"average_weight": average_weight_mallet})
     ohtm_file["settings"]["topic_inferred"].update({"min_weight": min_weight_mallet})
     ohtm_file["settings"]["topic_inferred"].update({"max_weight": max_weight_mallet})
+    ohtm_file["settings"]["topic_inferred"].update({"random_seed_mallet": random_seed_mallet})
+    ohtm_file["settings"]["topic_inferred"].update({"mallet_path": mallet_path})
+    ohtm_file["settings"]["topic_inferred"].update({"python_version": platform.python_version()})
 
     ohtm_file = json.dumps(ohtm_file, ensure_ascii=False)
     return ohtm_file

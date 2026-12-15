@@ -19,7 +19,12 @@ those files, you can see in 5.10.
 `Mallet` is neccesarry, if you want to perfom topic modeling.
 
 `Spacy` is required, if you want to use lemmatization or stopword removal with a spacy model.
-Other stopword removal otpions can be used without spacy. 
+Other stopword removal otpions can be used without spacy. Results depend on the installed spaCy version and its language model (e.g. de_core_news_lg), since different versions lemmatize differently. To reproduce the results of an existing model, check which spaCy and model versions it was created with and install the same versions. The versions used are stored in each ohtm_file and can be printed with:
+
+```python
+print(ohtm_file["settings"]["preprocessing"]["spacy_version"])
+print(ohtm_file["settings"]["preprocessing"]["spacy_model_version"])
+```
 
 ## 1. ohtm_file
 The main part of this pipeline is the `ohtm_file`. This is a nested dictionary that contains all the necessary information
@@ -104,13 +109,17 @@ ohtm_file["settings"]
             - ["max_length"]
             - ["min_length"]
             - ["ave_length"]
-        - ["threshold_stopwords"] -> threshold for the stopword removal
+        - ["stopword_threshold"] -> threshold for the stopword removal
         - ["lemmatization"] -> True or False, if this setting was used
         - ["pos_filter_setting"] -> True or False, if this setting was used
         - ["stop_words_by_particle"] -> True or False, if this setting was used
         - ["stopwords_by_list"] -> True or False, if this setting was used
         - ["stop_words_by_threshold"] -> True or False, if this setting was used
         - ["stop_words_by_spacy"] -> True or False, if this setting was used
+        - ["python_version"] -> Python version used for preprocessing
+        - ["spacy_version"] -> spaCy version used for preprocessing
+        - ["spacy_model"] -> name of the spaCy model, or "None" if no model was used
+        - ["spacy_model_version"] -> version of the spaCy model, or "None" if no model was used
     - ["topic_modeling"]
         - ["trained"] -> True of False, if the corpus is trained or not
         - ["inferred"] -> True of False, if the corpus is inferred or not
@@ -124,6 +133,8 @@ ohtm_file["settings"]
         - ["average_weight"]
         - ["min_weight"]
         - ["max_weight"]
+        - ["mallet_path"] -> path to the Mallet installation that was used
+        - ["python_version"] -> Python version used for topic modelin
     - ["interviews_trained"] -> list of all archives and interviews, that were used for the model
         - ["archive_1"]
         - ["archive_2"]
@@ -132,9 +143,50 @@ ohtm_file["settings"]
         - ["archive_1"]  -> list of all archives and interviews, that were inferred by the model
         - ["archive_2"]
             - Number of documents in this archive
+                - ["topic_inferred"] -> only in a separate inferred ohtm_file (save_separate_ohtm_file = True)
+        - ["infer_model"] -> name of the trained ohtm_file/model that was used for inference
+        - ["model"] -> "mallet"
+        - ["topics"] -> number of topics of the trained model
+        - ["iterations_mallet"] -> iterations used for inference
+        - ["average_weight"]
+        - ["min_weight"]
+        - ["max_weight"]
+        - ["mallet_path"] -> path to the Mallet installation that was used
+        - ["python_version"] -> Python version used for inference
+        - ["random_seed_mallet"] -> random seed used for inference
+    - ["inferred"] -> only in a combined ohtm_file (save_separate_ohtm_file = False);
+                      same entries as ["topic_inferred"]
 ```
 You can access the different levels and entry by adding ohtm_file["entry1"]["entry2"]. You need all keys as a string.
 Some keys are set and orther are variables, depending on the archive and intervie name.
+
+The versions used are stored in each ohtm_file and can be printed with:
+
+```python
+print(ohtm_file["settings"]["preprocessing"]["python_version"])
+print(ohtm_file["settings"]["preprocessing"]["spacy_version"])
+print(ohtm_file["settings"]["preprocessing"]["spacy_model"])
+print(ohtm_file["settings"]["preprocessing"]["spacy_model_version"])
+```
+
+### Inferred documents
+New documents can be inferred with an already trained model (`infer_new_documents = True`). The new documents are
+preprocessed and chunked with the settings stored in the trained ohtm_file, so they are processed the same way as
+the training corpus. The spaCy version and model must be the same as for the trained model, otherwise the
+lemmatization of the new documents differs.
+
+- `save_separate_ohtm_file = True`: the inferred documents are saved in a new ohtm_file. The inference settings are
+  stored in `["settings"]["topic_inferred"]`, the spaCy versions used for the new documents in
+  `["settings"]["preprocessing"]`.
+- `save_separate_ohtm_file = False`: the inferred documents are added to a copy of the trained ohtm_file, which is
+  saved as `<trained_ohtm_file>_combined`. The trained ohtm_file itself is not changed. The inference settings are
+  stored in `["settings"]["inferred"]`, the inferred interviews are listed in `["settings"]["interviews_inferred"]`
+  and the trained ones in `["settings"]["interviews_trained"]`.
+
+```python
+print(ohtm_file["settings"]["topic_inferred"])   # separate inferred ohtm_file
+print(ohtm_file["settings"]["inferred"])         # combined ohtm_file
+```
 
 ## 2. Features
 With this pipeline you can process this options and settings:
@@ -201,7 +253,19 @@ source = ["folder_1", "folder_2", "folder_3"]
 ```
 
 If you want to use spacy for lemmatization or stopword removal, you have to install a spacy model and insert the
-spacy model name in  `"lemmatization_model_spacy: "`
+spacy model name in `"lemmatization_model_spacy: "`
+
+```
+python -m spacy download de_core_news_lg
+```
+
+Results depend on the installed spaCy version and its language model (e.g. `de_core_news_lg`), since different
+versions lemmatize differently. To reproduce the results of an existing model, check which spaCy and model versions
+it was created with and install the same versions. Check the installed versions with:
+
+```
+python -c "import spacy; print(spacy.__version__, spacy.load('de_core_news_lg').meta['version'])"
+```
 
 ## 4. file structure of your interviews/documents
 

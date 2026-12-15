@@ -1,8 +1,8 @@
 pandas
 plotly
 plotly-express
-spacy==3.8.4
-numpy
+spacy==3.7.5
+numpy<2
 scipy
 six
 smart_open
